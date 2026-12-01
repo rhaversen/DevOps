@@ -21,7 +21,7 @@ spec:
             automountServiceAccountToken: false
             containers:
                 -   name: backend-deployment
-                    image: "rhaversen/facture-auth-backend:67996c7393d7b82bdd568f6b9f640503f0e8e1f2"
+                    image: "rhaversen/facture-auth-backend:cac844df70cac811f434af357676c9627fb1a11e"
                     imagePullPolicy: Always
                     livenessProbe:
                         httpGet:
@@ -39,9 +39,6 @@ spec:
                         failureThreshold: 5
                     ports:
                         -   containerPort: 5000
-                    env:
-                        -   name: NODE_ENV
-                            value: production
                     envFrom:
                         -   secretRef:
                                 name: backend-secrets
