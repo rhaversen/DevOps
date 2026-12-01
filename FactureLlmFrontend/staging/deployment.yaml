@@ -21,7 +21,7 @@ spec:
             automountServiceAccountToken: false
             containers:
                 -   name: frontend-deployment
-                    image: "rhaversen/facture-llm-frontend:70d6e37faba1d2df244896cbfdd3f00848f1c4f0"
+                    image: "rhaversen/facture-llm-frontend:ed9b45e339c6a26c7c555ecb52351b24f0774c34"
                     imagePullPolicy: Always
                     livenessProbe:
                         httpGet:
