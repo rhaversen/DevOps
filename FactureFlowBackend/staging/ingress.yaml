@@ -5,15 +5,8 @@ metadata:
     namespace: facture-flow-staging
     annotations:
         cert-manager.io/cluster-issuer: letsencrypt-staging
-        # Multer accepts up to 20 MB/photo × 8 photos (~160 MB) + multipart
-        # overhead. Raising NGINX's body limit so the ingress default of 1 MB
-        # doesn't reject photo uploads with 413 before they reach Express.
-        nginx.ingress.kubernetes.io/proxy-body-size: "200m"
-        # POST /api/runs/:id/images runs up to 8 sequential vision LLM calls
-        # plus an agent step before responding; the 60s default
-        # proxy-read-timeout must not fire mid-processing with a 504.
-        nginx.ingress.kubernetes.io/proxy-read-timeout: "600"
-        nginx.ingress.kubernetes.io/proxy-send-timeout: "600"
+        # No body-size or timeout settings needed: Traefik has no request body limit
+        # and no backend response timeout by default
 spec:
     ingressClassName: nginx
     tls:
