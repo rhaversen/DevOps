@@ -21,7 +21,7 @@ spec:
             automountServiceAccountToken: false
             containers:
                 -   name: frontend-deployment
-                    image: "rhaversen/facture-repaircad-frontend:6e5922ee646260764bd908f291426b36ee954f97"
+                    image: "rhaversen/facture-repaircad-frontend:86bff2a5cc319f65eab64f9ab2391d646cc156b6"
                     imagePullPolicy: Always
                     livenessProbe:
                         httpGet:
