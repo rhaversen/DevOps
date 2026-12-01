@@ -21,7 +21,7 @@ spec:
             automountServiceAccountToken: false
             containers:
                 -   name: backend-deployment
-                    image: "rhaversen/facture-auth-backend:465b0b46c63f5168340bbcc6f6729c4cf1451389"
+                    image: "rhaversen/facture-auth-backend:3dda4e147deda459e6ab259aa23f28693f53ab70"
                     imagePullPolicy: Always
                     livenessProbe:
                         httpGet:
