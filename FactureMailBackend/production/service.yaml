@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+    name: mail-service
+    namespace: facture-mail-production
+spec:
+    type: ClusterIP
+    selector:
+        app: mail-deployment
+    ports:
+        -   port: 80
+            targetPort: 5000

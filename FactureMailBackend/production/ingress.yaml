@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+    name: backend-ingress
+    namespace: facture-mail-production
+    annotations:
+        cert-manager.io/cluster-issuer: letsencrypt-production
+spec:
+    ingressClassName: nginx
+    tls:
+        -   hosts:
+                - mail.facture.live
+            secretName: backend-tls
+    rules:
+        -   host: mail.facture.live
+            http:
+                paths:
+                    # API Path
+                    -   path: /api/
+                        pathType: Prefix
+                        backend:
+                            service:
+                                name: mail-service
+                                port:
+                                    number: 80
