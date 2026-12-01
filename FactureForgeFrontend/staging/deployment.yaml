@@ -21,7 +21,7 @@ spec:
             automountServiceAccountToken: false
             containers:
                 -   name: frontend-deployment
-                    image: "rhaversen/facture-forge-frontend:44cf14e06e2bfa6067c834e24c20ac8ad5cd1ae4"
+                    image: "rhaversen/facture-forge-frontend:1087b64a31f886086c384cfcb6b4298a3b9ebc95"
                     imagePullPolicy: Always
                     livenessProbe:
                         httpGet:
