@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: mail-deployment
+    namespace: facture-mail-staging
+spec:
+    replicas: 1
+    strategy:
+        type: RollingUpdate
+        rollingUpdate:
+            maxUnavailable: 0
+            maxSurge: 1
+    selector:
+        matchLabels:
+            app: mail-deployment
+    template:
+        metadata:
+            labels:
+                app: mail-deployment
+        spec:
+            automountServiceAccountToken: false
+            containers:
+                -   name: mail-deployment
+                    image: "rhaversen/facture-mail-backend:b829788afbaaa6b7596b3d8b0d357bca5c5e408c"
+                    imagePullPolicy: Always
+                    livenessProbe:
+                        httpGet:
+                            path: api/service/livez
+                            port: 5000
+                        periodSeconds: 10
+                        initialDelaySeconds: 15
+                        failureThreshold: 5
+                    readinessProbe:
+                        httpGet:
+                            path: api/service/readyz
+                            port: 5000
+                        periodSeconds: 10
+                        initialDelaySeconds: 15
+                        failureThreshold: 5
+                    ports:
+                        -   containerPort: 5000
+                    envFrom:
+                        -   secretRef:
+                                name: mail-secrets
