@@ -21,10 +21,24 @@ spec:
             automountServiceAccountToken: false
             containers:
                 -   name: frontend-deployment
-                    image: "rhaversen/facture-frontend:acd80b40cb52a5ede7acc5049b27ec1306e5a7d8"
+                    image: "rhaversen/facture-frontend:8f7f2650989506795f40e62fcaae4f26bd2b5720"
                     imagePullPolicy: Always
+                    livenessProbe:
+                        httpGet:
+                            path: service/livez
+                            port: 3000
+                        periodSeconds: 10
+                        initialDelaySeconds: 15
+                        failureThreshold: 5
+                    readinessProbe:
+                        httpGet:
+                            path: service/readyz
+                            port: 3000
+                        periodSeconds: 10
+                        initialDelaySeconds: 15
+                        failureThreshold: 5
+                    ports:
+                        -   containerPort: 3000
                     envFrom:
                         -   secretRef:
                                 name: frontend-secrets
-                    ports:
-                        -   containerPort: 3000
