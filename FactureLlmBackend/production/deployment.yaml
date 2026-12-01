@@ -21,7 +21,7 @@ spec:
             automountServiceAccountToken: false
             containers:
                 -   name: llm-deployment
-                    image: "rhaversen/facture-llm-backend:983da47e47fec802452769e5f26888dcea300060"
+                    image: "rhaversen/facture-llm-backend:48554ce02543358b727b07c91a49cce98963fd31"
                     imagePullPolicy: Always
                     livenessProbe:
                         httpGet:
