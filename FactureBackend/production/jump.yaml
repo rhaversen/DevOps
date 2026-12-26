@@ -1,0 +1,82 @@
+# Temporary way in to the home network: a tunnel to the homeserver's SSH and nothing else.
+# SSH's own key login is the only authentication. Remove once a VPN is up.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: jump
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            app: jump
+    template:
+        metadata:
+            labels:
+                app: jump
+        spec:
+            automountServiceAccountToken: false
+            securityContext:
+                runAsNonRoot: true
+                runAsUser: 1000
+                seccompProfile:
+                    type: RuntimeDefault
+            containers:
+                -   name: jump
+                    # v11.1.0
+                    image: "ghcr.io/erebe/wstunnel@sha256:e2b62fac898406c73342e8e50fc21f7e221c17811aad532ed3a80a2e3c327b79"
+                    command: ["/home/app/wstunnel"]
+                    args:
+                        - server
+                        - --restrict-to
+                        - "192.168.1.204:2222"
+                        - --restrict-http-upgrade-path-prefix
+                        - jump
+                        - "ws://0.0.0.0:8080"
+                    ports:
+                        -   containerPort: 8080
+                    readinessProbe:
+                        tcpSocket:
+                            port: 8080
+                    resources:
+                        limits:
+                            cpu: 500m
+                            memory: 128Mi
+                    securityContext:
+                        allowPrivilegeEscalation: false
+                        readOnlyRootFilesystem: true
+                        capabilities:
+                            drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+    name: jump
+spec:
+    type: ClusterIP
+    selector:
+        app: jump
+    ports:
+        -   port: 80
+            targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+    name: jump
+spec:
+    ingressClassName: nginx
+    tls:
+        -   hosts:
+                - facture.live
+            secretName: backend-tls
+    rules:
+        -   host: facture.live
+            http:
+                paths:
+                    -   path: /jump
+                        pathType: Prefix
+                        backend:
+                            service:
+                                name: jump
+                                port:
+                                    number: 80
